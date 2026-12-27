@@ -21,9 +21,15 @@ jobs:
       - name: Run preview.bat and compare
         run: |
           Move-Item comparison-table/content.js site.js
+          # The preview has to open in a browser even if .html files belong to another program
+          cmd /c 'assoc .html=txtfile'
           $preview = Start-Process cmd '/c preview.bat' -PassThru -NoNewWindow -RedirectStandardOutput preview.log
           for ($i = 0; $i -lt 60 -and -not (Select-String 'The page is open' preview.log -Quiet); $i++) { Start-Sleep 1 }
+          Start-Sleep 3
+          $opened = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*file:*comparison-table/index.html*' }
+          $opened | Select-Object Name, CommandLine | Format-List
           taskkill /T /F /PID $preview.Id
           Get-Content preview.log
+          if (-not ($opened | Where-Object { $_.Name -in 'msedge.exe', 'chrome.exe', 'firefox.exe' })) { throw 'The page did not open in a browser.' }
           if ((Get-FileHash site.js).Hash -ne (Get-FileHash comparison-table/content.js).Hash) { throw 'The two results differ.' }
         shell: powershell

@@ -201,6 +201,28 @@ if (-not $Preview) {
   exit 1
 }
 
+# Opens the page in the default web browser, even if Windows opens .html files in another program.
+# It asks Windows which program opens https links.
+function Open-InBrowser([string]$path) {
+  if ($env:OS -ne 'Windows_NT') { Invoke-Item $path; return }
+  $address = ([Uri](Resolve-Path $path).ProviderPath).AbsoluteUri
+  $browser = ''
+  try {
+    $shell = Add-Type -Name Shell -Namespace Preview -PassThru -MemberDefinition @'
+[DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
+public static extern int AssocQueryString(int flags, int what, string scheme, string verb, System.Text.StringBuilder result, ref int length);
+'@
+    $length = 1024
+    $result = New-Object Text.StringBuilder $length
+    # 0x1000: the name is a link type such as https. 2: return the path of the program.
+    if ($shell::AssocQueryString(0x1000, 2, 'https', 'open', $result, [ref]$length) -eq 0) { $browser = $result.ToString() }
+  } catch { }
+  # Without a usual default browser, Windows names one of its own helper programs. Use Edge then.
+  if (-not $browser -or $browser.StartsWith($env:SystemRoot, [StringComparison]::OrdinalIgnoreCase)) { $browser = 'msedge' }
+  try { Start-Process $browser $address }
+  catch { Write-Host "Could not start a browser. Open this address in your browser: $address" -ForegroundColor Yellow }
+}
+
 # Preview: open the page, then rebuild after every saved change until the window is closed
 $opened = $false
 $seen = $null
@@ -213,7 +235,7 @@ while ($true) {
     if (Build-Content) {
       if ($opened) { Write-Host 'Updated. Refresh the page in your browser.' -ForegroundColor Green }
       else {
-        Invoke-Item $page
+        Open-InBrowser $page
         $opened = $true
         Write-Host 'The page is open in your browser. Keep this window open while you edit: after each save, refresh the page. Close this window when you are done.' -ForegroundColor Green
       }
