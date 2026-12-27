@@ -1,0 +1,35 @@
+# Publishes comparison-table/ to GitHub Pages whenever it changes on main.
+name: Publish the table
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - comparison-table/**
+      - .github/workflows/publish.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: comparison-table
+      - id: deployment
+        uses: actions/deploy-pages@v5

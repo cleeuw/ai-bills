@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier AI bills compared</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#151515,#eee);--mute:light-dark(#5f5d59,#a5a29c);--rule:light-dark(#d5d3cf,#38383a);--fact:light-dark(#dfddd8,#36363a);--both:light-dark(#dbd5e8,#3f3854);--one:light-dark(#dcdac0,#403e26);--blank:light-dark(#f6f5f3,#18181a);--panel:light-dark(#fff,#1a1a1c);--accent:light-dark(#8e1f2c,#ef7f84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.band+.band{padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,th,.c b{font-family:"Inter Tight",system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.wide{max-width:1900px}
+.mute{color:var(--mute)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.scroll{overflow-x:auto}
+
+/* Scorecard */
+.scroll{padding-bottom:12px}
+.note{font-size:14px;margin:0}
+table{border-collapse:separate;border-spacing:4px;width:100%;min-width:2410px;table-layout:fixed}
+th{text-align:left;font-size:15px;font-weight:700;line-height:1.25;padding:8px 12px 8px 0}
+thead th{vertical-align:bottom;padding:8px 12px}
+tbody th{vertical-align:top;padding-top:12px}
+thead td:first-child{width:150px}
+th small{display:block;font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-top:3px}
+.group{border-bottom:3px solid var(--ink)}
+.prop{border-color:var(--accent)}
+tr>:first-child:not(.none){position:sticky;left:0;z-index:1;background:var(--bg)}
+/* The box is the table cell itself, so a row always grows to fit its text. No percentage heights here. */
+td{padding:0}
+tbody td{height:104px;vertical-align:top}
+.empty{background:var(--blank)}
+.none{height:auto;padding:28px 16px;text-align:left;color:var(--mute);background:var(--blank)}
+.full{position:relative;padding:12px;color:#fff}
+.c{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:14px/1.45 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.c::after{content:"";position:absolute;inset:0}
+.c b{display:block;font-size:16px;line-height:1.25}
+.c b+span{display:block;margin-top:6px}
+.slim td{height:60px}
+.slim td,.slim th{vertical-align:middle;padding-block:8px}
+.c:focus-visible{outline:0}
+.c:focus-visible::after,#x:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.nb{white-space:nowrap}
+/* l0 is neutral: a fact, not a rating */
+.l0{background:var(--fact);color:var(--ink)}.l1{background:#96590f}.l2{background:#bd4426}.l3{background:#8e1f2c}
+/* Support row: two tints of equal lightness, so neither reads as the better grade. No red or blue, which would read as party colours. one = one party, whichever it is */
+.both{background:var(--both)}.one{background:var(--one)}
+.full:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* Detail drawer */
+#dr{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--panel);border-left:3px solid var(--ink);padding:20px 22px 40px;overflow-y:auto;z-index:10}
+#dr[hidden]{display:none}
+#dr h2{font-size:22px;margin:4px 0 10px}
+#dr h3{font-size:16px;margin:16px 0 4px}
+.ppl{margin:0 0 8px;padding-left:20px}
+.caveat{font-size:14px;color:var(--mute);margin:0 0 4px}
+.src{font-size:14px;color:var(--mute);margin-bottom:20px}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{padding:10px 0;border-top:1px solid var(--rule)}
+.ev b{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-size:15px}
+#x{float:right;width:44px;height:44px;font:22px/1 Inter,sans-serif;background:none;border:0;color:inherit;cursor:pointer}
+@media(max-width:700px){#dr{inset:auto 0 0 0;width:100%;max-height:75vh;border-left:0;border-top:3px solid var(--ink)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap wide">
+<h1 id="title">Frontier AI bills compared</h1>
+<p id="intro"></p>
+<p class="mute" id="progress"></p>
+</div></header>
+
+<main class="band"><div class="wrap wide">
+<div class="scroll"><table id="t"></table></div>
+<p class="mute note" id="statusNote"></p>
+</div></main>
+
+<aside id="dr" role="dialog" aria-label="Cell analysis" hidden><button id="x" aria-label="Close">×</button><div id="drc"></div></aside>
+
+<!-- The table's content: columns, rows, cells and texts -->
+<script src="content.js"></script>
+<script>
+if(typeof rows==="undefined"){
+  document.getElementById("intro").textContent="The table's content could not be loaded. Check that content.js is in the same folder as this page. If it is, it probably has a typing error, such as a missing comma, quote or bracket.";
+}else{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const $=id=>document.getElementById(id);
+const cellId=(b,r)=>b.k+"-"+slug(r.name);
+
+for(const id of ["title","intro","progress","statusNote"])$(id).textContent=texts[id];
+document.title=texts.title;
+
+const head=`<thead><tr><td style="height:auto"></td><th class="group" colspan="${bills.filter(b=>!b.prop).length}" scope="colgroup">U.S. bills</th><th class="group prop" colspan="${bills.filter(b=>b.prop).length}" scope="colgroup">Proposals</th></tr>
+<tr><td></td>${bills.map(b=>`<th scope="col"><a href="${esc(b.url)}">${esc(b.name)}</a><small>${esc(b.note)}</small></th>`).join("")}</tr></thead>`;
+const cell=(b,r)=>{
+  const c=r.cells[b.k];
+  return c?`<td class="full l${c.level}${c.party?" "+c.party:""}"><button class="c" id="${cellId(b,r)}"><b>${esc(c.verdict)}</b>${r.titleOnly?"":`<span>${esc(c.short).replace(/[^\s,]+ \([A-Z]-[A-Z]{2}\),?/g,'<span class="nb">$&</span>')}</span>`}</button></td>`:`<td class="empty"></td>`;
+};
+const body=rows.length
+  ?rows.map(r=>`<tr${r.titleOnly?' class="slim"':""}><th scope="row">${esc(r.name)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
+  :`<tr><td class="none" colspan="${bills.length+1}">No rows yet</td></tr>`;
+$("t").innerHTML=head+`<tbody>${body}</tbody>`;
+
+const srcs=a=>a.length?`<p class="src">Source${a.length>1?"s":""}: ${a.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join("; ")}</p>`:"";
+const advocacy="Advocacy group support"; // gets the caveat line in every panel
+const list=([h,v,a])=>`<h3>${esc(h)}${Array.isArray(v)&&v.length>1?` (${v.length})`:""}</h3>${Array.isArray(v)?`<ul class="ppl">${v.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:`<p>${esc(v)}</p>`}${h===advocacy?`<p class="caveat">This overview may not be exhaustive.</p>`:""}${srcs(a)}`;
+
+let last=null;
+const show=id=>{
+  for(const r of rows)for(const b of bills){
+    const c=r.cells[b.k];
+    if(!c||cellId(b,r)!==id)continue;
+    $("drc").innerHTML=`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.verdict)}</h2>${r.titleOnly||!c.short?"":`<p>${esc(c.short)}</p>`}${c.cite?`<p class="mute">${esc(c.cite)}</p>`:""}${c.analysis?`<p>${esc(c.analysis)}</p>`:""}${(c.lists||[]).map(list).join("")}${c.events?`<ul class="ev">${[...c.events].reverse().map(([d,t,u])=>`<li><b>${esc(d)}</b><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:""}${(c.quotes||[]).map(q=>`<blockquote>${esc(q)}</blockquote>`).join("")}${srcs(c.sources||[])}`;
+    last=$(id);$("dr").hidden=false;$("x").focus();
+    history.replaceState(null,"","#"+id);
+  }
+};
+const shut=()=>{if($("dr").hidden)return;$("dr").hidden=true;history.replaceState(null,"",location.pathname+location.search);last?.focus()};
+$("t").addEventListener("click",e=>{const b=e.target.closest("button.c");if(b)show(b.id)});
+$("x").addEventListener("click",shut);
+addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
