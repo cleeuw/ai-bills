@@ -1,5 +1,5 @@
 ---
 name: Independent AI Examiner Act
-note: Senate bill, number pending
-link: https://www.kelly.senate.gov/wp-content/uploads/2026/12/Independent-AI-Examiner-Act.pdf
+note: S. 6004
+link: https://www.congress.gov/bill/119th-congress/senate-bill/6004
 ---
