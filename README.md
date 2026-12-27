@@ -8,13 +8,49 @@ This is a work in progress. Select a filled cell to see details and sources.
 
 ## Files
 
-- `comparison-table/content.js`: the content of the table, including columns, rows, cells and surrounding text
-- `comparison-table/index.html`: the layout and code
+- `table.yml`: the order of the bills and rows, and the text around the table
+- `bills/`: one folder per bill or proposal, with `bill.md` for its name and link and one file per filled cell
+- `preview.bat`: shows the table on your own computer (Windows)
+- `build.ps1`: combines the files above into `comparison-table/content.js`, which the page reads
+- `comparison-table/`: the page itself, with the layout and code in `index.html` and [marked](https://github.com/markedjs/marked) (`marked.js`) for reading Markdown
 
 ## Editing
 
-Edit `content.js`, save it, and open `index.html` in a browser to check the result. No build step is needed, but both files must stay in the same folder. On Windows, open `content.js` from a text editor, because double-clicking it may run it as a script.
+1. Double-click `preview.bat`. The table opens in your browser. Nothing needs to be installed.
+2. Edit a file in any text editor and save it.
+3. Refresh the page in the browser. If there is a mistake in a file, the preview window names the file and says what is wrong.
 
-Comments in `content.js` explain the fields. If the page says the content could not be loaded, the usual cause is a missing comma, quote or bracket.
+Keep the preview window open while you edit, and close it when you are done. Don't edit `content.js`: it is overwritten by each preview.
 
-Changes to `comparison-table/` on `main` are published automatically.
+Changes on `main` are published automatically. If a file has a mistake, the site stays as it was, and the failed run under Actions shows the same message as the preview.
+
+### Cells
+
+`bills/safe-ai/status.md` is the Status cell of the SAFE AI Act:
+
+```
+---
+title: Discussion draft
+---
+- **December 2, 2026:** [Discussion draft published](https://example.com)
+- **November 19, 2026:** [Outline published](https://example.com)
+```
+
+Between the `---` lines:
+
+- `title`: the text in the table, and the heading of the panel that opens when you select the cell
+- `short` (optional): a short description below the title
+- `party` (optional, for the Support row): `one` or `both`, which sets the color
+- `level` (optional): `0` to `3`, which sets the color; `0`, neutral, is the default
+
+Below that comes the text of the panel, in [Markdown](https://www.markdownguide.org/cheat-sheet/). Some parts get their own look:
+
+- A list in which every item starts with a bold date is shown as a timeline, in the order of the file.
+- A paragraph that starts with `Source:` or `Sources:` is small and grey.
+- `## Sponsors` and `## Advocacy group support` show the number of names in the list below them. The second also gets the line "This overview may not be exhaustive."
+
+### Adding and removing
+
+- **Cell:** add or delete its file. A missing file is an empty cell.
+- **Bill:** add or delete its folder and its line in `table.yml`. A new folder needs a `bill.md`; copy one from another folder. If the number of bills changes, update the `intro` line too.
+- **Row:** add or delete its line in `table.yml`. A row called "Some other row" reads `some-other-row.md` in each folder, so if you rename a row, rename its files as well. The preview lists files that don't belong to any row.

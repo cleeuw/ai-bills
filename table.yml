@@ -1,0 +1,33 @@
+# The order of the table. Lines that start with # are ignored.
+
+# Text around the table
+title: Frontier AI bills compared
+intro: Eleven U.S. bills and four other proposals, side by side.
+progress: Work in progress. The table is being filled in one cell at a time.
+status-note: Bill statuses last checked December 24, 2026.
+
+# Columns, from left to right. Each line is the name of a folder in bills/.
+bills:
+  - safe-ai
+  - monitor
+  - frontier
+  - ban-asi
+  - rsi-safety
+  - frontier-model-visibility
+  - independent-ai-examiner
+  - ai-kill-switch
+  - fair
+  - american-ai-security
+  - ai-safety-commission
+
+proposals:
+  - rmi-prohibition
+  - miri-agreement
+  - hardwired-pause
+  - conditional-ai-safety-treaty
+
+# Rows, from top to bottom, as "name: question".
+# The name gives the file name of the cells: "Status" reads status.md in each folder, "Some other row" would read some-other-row.md.
+rows:
+  - Status: How far along is it?
+  - Support: Who is behind it?

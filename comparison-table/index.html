@@ -60,7 +60,7 @@ tbody td{height:104px;vertical-align:top}
 #dr[hidden]{display:none}
 #dr h2{font-size:22px;margin:4px 0 10px}
 #dr h3{font-size:16px;margin:16px 0 4px}
-.ppl{margin:0 0 8px;padding-left:20px}
+.ppl,#dr ol{margin:0 0 8px;padding-left:20px}
 .caveat{font-size:14px;color:var(--mute);margin:0 0 4px}
 .src{font-size:14px;color:var(--mute);margin-bottom:20px}
 .ev{list-style:none;margin:0;padding:0}
@@ -80,46 +80,77 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 
 <main class="band"><div class="wrap wide">
 <div class="scroll"><table id="t"></table></div>
-<p class="mute note" id="statusNote"></p>
+<p class="mute note" id="status-note"></p>
 </div></main>
 
 <aside id="dr" role="dialog" aria-label="Cell analysis" hidden><button id="x" aria-label="Close">×</button><div id="drc"></div></aside>
 
-<!-- The table's content: columns, rows, cells and texts -->
+<!-- Turns the Markdown text of a cell into HTML: github.com/markedjs/marked -->
+<script src="marked.js"></script>
+<!-- The table's content, made by build.ps1 from table.yml and bills/ -->
 <script src="content.js"></script>
 <script>
 if(typeof rows==="undefined"){
-  document.getElementById("intro").textContent="The table's content could not be loaded. Check that content.js is in the same folder as this page. If it is, it probably has a typing error, such as a missing comma, quote or bracket.";
+  document.getElementById("intro").textContent="The table's content has not been built yet. Double-click preview.bat, in the folder above this page.";
 }else{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const $=id=>document.getElementById(id);
-const cellId=(b,r)=>b.k+"-"+slug(r.name);
+const cellId=(b,r)=>b.id+"-"+r.id;
+// A row without short descriptions gets lower boxes
+const slim=r=>!bills.some(b=>b.cells[r.id]?.short);
 
-for(const id of ["title","intro","progress","statusNote"])$(id).textContent=texts[id];
+for(const id of ["title","intro","progress","status-note"])$(id).textContent=texts[id];
 document.title=texts.title;
 
-const head=`<thead><tr><td style="height:auto"></td><th class="group" colspan="${bills.filter(b=>!b.prop).length}" scope="colgroup">U.S. bills</th><th class="group prop" colspan="${bills.filter(b=>b.prop).length}" scope="colgroup">Proposals</th></tr>
-<tr><td></td>${bills.map(b=>`<th scope="col"><a href="${esc(b.url)}">${esc(b.name)}</a><small>${esc(b.note)}</small></th>`).join("")}</tr></thead>`;
+const head=`<thead><tr><td style="height:auto"></td><th class="group" colspan="${bills.filter(b=>!b.proposal).length}" scope="colgroup">U.S. bills</th><th class="group prop" colspan="${bills.filter(b=>b.proposal).length}" scope="colgroup">Proposals</th></tr>
+<tr><td></td>${bills.map(b=>`<th scope="col"><a href="${esc(b.link)}">${esc(b.name)}</a><small>${esc(b.note)}</small></th>`).join("")}</tr></thead>`;
 const cell=(b,r)=>{
-  const c=r.cells[b.k];
-  return c?`<td class="full l${c.level}${c.party?" "+c.party:""}"><button class="c" id="${cellId(b,r)}"><b>${esc(c.verdict)}</b>${r.titleOnly?"":`<span>${esc(c.short).replace(/[^\s,]+ \([A-Z]-[A-Z]{2}\),?/g,'<span class="nb">$&</span>')}</span>`}</button></td>`:`<td class="empty"></td>`;
+  const c=b.cells[r.id];
+  return c?`<td class="full l${c.level||0}${c.party?" "+c.party:""}"><button class="c" id="${cellId(b,r)}"><b>${esc(c.title)}</b>${!c.short?"":`<span>${esc(c.short).replace(/[^\s,]+ \([A-Z]-[A-Z]{2}\),?/g,'<span class="nb">$&</span>')}</span>`}</button></td>`:`<td class="empty"></td>`;
 };
 const body=rows.length
-  ?rows.map(r=>`<tr${r.titleOnly?' class="slim"':""}><th scope="row">${esc(r.name)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
+  ?rows.map(r=>`<tr${slim(r)?' class="slim"':""}><th scope="row">${esc(r.name)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
   :`<tr><td class="none" colspan="${bills.length+1}">No rows yet</td></tr>`;
 $("t").innerHTML=head+`<tbody>${body}</tbody>`;
 
-const srcs=a=>a.length?`<p class="src">Source${a.length>1?"s":""}: ${a.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join("; ")}</p>`:"";
+// Turns a cell's Markdown into the panel's HTML and gives these parts their own look:
+// - headings are all the same size, and those in `counted` show the number of names below them
+// - a list in which every item starts with a bold date (anything that ends in a year) becomes a timeline
+// - a paragraph that starts with "Source:" or "Sources:" becomes small and grey
 const advocacy="Advocacy group support"; // gets the caveat line in every panel
-const list=([h,v,a])=>`<h3>${esc(h)}${Array.isArray(v)&&v.length>1?` (${v.length})`:""}</h3>${Array.isArray(v)?`<ul class="ppl">${v.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:`<p>${esc(v)}</p>`}${h===advocacy?`<p class="caveat">This overview may not be exhaustive.</p>`:""}${srcs(a)}`;
+const counted=["Sponsors",advocacy];
+const panel=text=>{
+  const d=document.createElement("div");
+  d.innerHTML=marked.parse(text);
+  for(const p of d.querySelectorAll("li>p:only-child"))p.replaceWith(...p.childNodes);
+  for(const ul of d.querySelectorAll("ul")){
+    const items=[...ul.children];
+    const dated=items.every(li=>li.firstChild?.nodeName==="STRONG"&&/\d{4}:?$/.test(li.firstChild.textContent));
+    ul.className=dated?"ev":"ppl";
+    if(dated)for(const li of items){
+      const b=document.createElement("b");
+      b.textContent=li.firstChild.textContent.replace(/:$/,"");
+      li.firstChild.replaceWith(b);
+      if(b.nextSibling?.nodeType===3)b.nextSibling.data=b.nextSibling.data.replace(/^:?\s+/,"");
+    }
+  }
+  for(const p of d.querySelectorAll("p"))if(/^Sources?:/.test(p.textContent))p.className="src";
+  for(const old of d.querySelectorAll("h1,h2,h3,h4,h5,h6")){
+    const h=document.createElement("h3"),next=old.nextElementSibling,name=old.textContent;
+    h.append(...old.childNodes);
+    old.replaceWith(h);
+    if(counted.includes(name)&&next?.matches("ul")&&next.children.length>1)h.append(` (${next.children.length})`);
+    if(name===advocacy)(next||h).insertAdjacentHTML("afterend",'<p class="caveat">This overview may not be exhaustive.</p>');
+  }
+  return d.innerHTML;
+};
 
 let last=null;
 const show=id=>{
   for(const r of rows)for(const b of bills){
-    const c=r.cells[b.k];
+    const c=b.cells[r.id];
     if(!c||cellId(b,r)!==id)continue;
-    $("drc").innerHTML=`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.verdict)}</h2>${r.titleOnly||!c.short?"":`<p>${esc(c.short)}</p>`}${c.cite?`<p class="mute">${esc(c.cite)}</p>`:""}${c.analysis?`<p>${esc(c.analysis)}</p>`:""}${(c.lists||[]).map(list).join("")}${c.events?`<ul class="ev">${[...c.events].reverse().map(([d,t,u])=>`<li><b>${esc(d)}</b><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:""}${(c.quotes||[]).map(q=>`<blockquote>${esc(q)}</blockquote>`).join("")}${srcs(c.sources||[])}`;
+    $("drc").innerHTML=`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.title)}</h2>${c.short?`<p>${esc(c.short)}</p>`:""}${panel(c.text)}`;
     last=$(id);$("dr").hidden=false;$("x").focus();
     history.replaceState(null,"","#"+id);
   }
