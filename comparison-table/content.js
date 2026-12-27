@@ -17,7 +17,7 @@ const bills=[
   {k:"asi",name:"Ban ASI Act",note:"H.R. 10538, S. 5493",url:"https://www.congress.gov/bill/119th-congress/house-bill/10538"},
   {k:"rsi",name:"RSI Safety Act",note:"H.R. 11157",url:"https://www.congress.gov/bill/119th-congress/house-bill/11157"},
   {k:"vis",name:"Frontier Model Visibility Act",note:"S. 5953",url:"https://www.congress.gov/bill/119th-congress/senate-bill/5953"},
-  {k:"exam",name:"Independent AI Examiner Act",note:"Senate bill, number pending",url:"https://www.kelly.senate.gov/wp-content/uploads/2026/12/Independent-AI-Examiner-Act.pdf"},
+  {k:"exam",name:"Independent AI Examiner Act",note:"S. 6004",url:"https://www.congress.gov/bill/119th-congress/senate-bill/6004"},
   {k:"kill",name:"AI Kill Switch Act",note:"H.R. 9917",url:"https://www.congress.gov/bill/119th-congress/house-bill/9917"},
   {k:"fair",name:"FAIR Act",note:"H.R. 11497",url:"https://www.congress.gov/bill/119th-congress/house-bill/11497"},
   {k:"sec",name:"American AI Security Act",note:"H.R. 10981",url:"https://www.congress.gov/bill/119th-congress/house-bill/10981"},
