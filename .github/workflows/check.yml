@@ -1,0 +1,29 @@
+# Checks pull requests: builds the table as the site does and as preview.bat does on Windows, and compares the results.
+name: Check the table
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build with PowerShell, as the site does
+        run: ./build.ps1
+        shell: pwsh
+      - name: Run preview.bat and compare
+        run: |
+          Move-Item comparison-table/content.js site.js
+          $preview = Start-Process cmd '/c preview.bat' -PassThru -NoNewWindow -RedirectStandardOutput preview.log
+          for ($i = 0; $i -lt 60 -and -not (Select-String 'The page is open' preview.log -Quiet); $i++) { Start-Sleep 1 }
+          taskkill /T /F /PID $preview.Id
+          Get-Content preview.log
+          if ((Get-FileHash site.js).Hash -ne (Get-FileHash comparison-table/content.js).Hash) { throw 'The two results differ.' }
+        shell: powershell
