@@ -9,17 +9,17 @@ status-note: Bill statuses last checked December 29, 2026.
 # Columns, from left to right. Each line is the name of a folder in bills/.
 bills:
   - safe-ai
-  - monitor
   - frontier
   - ban-asi
-  - rsi-safety
-  - frontier-model-visibility
-  - independent-ai-examiner
+  - monitor
   - ai-kill-switch
-  - fair
-  - american-ai-security
+  - frontier-model-visibility
   - ai-safety-commission
   - ai-risk-management-and-security
+  - independent-ai-examiner
+  - rsi-safety
+  - american-ai-security
+  - fair
 
 proposals:
   - rmi-prohibition
