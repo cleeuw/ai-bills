@@ -8,7 +8,7 @@ party: one
 
 Source: [S. 5856 on congress.gov](https://www.congress.gov/bill/119th-congress/senate-bill/5856)
 
-## Advocacy group support
+## Supporting organizations
 
 - Americans for Responsible Innovation
 - Encode

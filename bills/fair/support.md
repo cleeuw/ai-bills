@@ -8,6 +8,6 @@ party: one
 
 Source: [H.R. 11497 on congress.gov](https://www.congress.gov/bill/119th-congress/house-bill/11497)
 
-## Advocacy group support
+## Supporting organizations
 
 No explicit endorsements found.

@@ -117,8 +117,8 @@ $("t").innerHTML=head+`<tbody>${body}</tbody>`;
 // - headings are all the same size, and those in `counted` show the number of names below them
 // - a list in which every item starts with a bold date (anything that ends in a year) becomes a timeline
 // - a paragraph that starts with "Source:", "Sources:" or an asterisk becomes small and grey
-const advocacy="Advocacy group support"; // gets the caveat line in every panel
-const counted=["Sponsors",advocacy];
+const supporters="Supporting organizations"; // gets the caveat line in every panel
+const counted=["Sponsors",supporters];
 const panel=text=>{
   const d=document.createElement("div");
   d.innerHTML=marked.parse(text);
@@ -140,7 +140,7 @@ const panel=text=>{
     h.append(...old.childNodes);
     old.replaceWith(h);
     if(counted.includes(name)&&next?.matches("ul")&&next.children.length>1)h.append(` (${next.children.length})`);
-    if(name===advocacy)(next||h).insertAdjacentHTML("afterend",'<p class="caveat">This overview may not be exhaustive.</p>');
+    if(name===supporters)(next||h).insertAdjacentHTML("afterend",'<p class="caveat">This overview may not be exhaustive.</p>');
   }
   return d.innerHTML;
 };

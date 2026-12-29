@@ -8,7 +8,7 @@ party: one
 
 Source: [Trahan's press release, December 16, 2026](https://trahan.house.gov/news/documentsingle.aspx?DocumentID=3886)
 
-## Advocacy group support
+## Supporting organizations
 
 - AI Verification and Evaluation Research Institute (AVERI)\*
 - Fathom\*

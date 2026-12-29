@@ -10,6 +10,6 @@ party: one
 
 Source: [S. 5576 on congress.gov](https://www.congress.gov/bill/119th-congress/senate-bill/5576/cosponsors)
 
-## Advocacy group support
+## Supporting organizations
 
 No explicit endorsements found.

@@ -24,7 +24,7 @@ party: both
 
 Source: [H.R. 9917 on congress.gov](https://www.congress.gov/bill/119th-congress/house-bill/9917/cosponsors)
 
-## Advocacy group support
+## Supporting organizations
 
 - The AI Policy Network
 - The Alliance for Secure AI

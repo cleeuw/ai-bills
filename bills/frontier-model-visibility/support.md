@@ -9,7 +9,7 @@ party: both
 
 Source: [S. 5953 on congress.gov](https://www.congress.gov/bill/119th-congress/senate-bill/5953/cosponsors)
 
-## Advocacy group support
+## Supporting organizations
 
 - The AI Policy Network
 - Alliance for a Better Future\*

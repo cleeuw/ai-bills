@@ -10,7 +10,7 @@ party: both
 
 Source: [Sponsors' press release, December 2, 2026](https://sarajacobs.house.gov/news/press-releases/reps-sara-jacobs-celeste-maloy-don-beyer-release-discussion-draft-text-of-bold-bipartisan-ai-safety-legislation)
 
-## Advocacy group support
+## Supporting organizations
 
 - The AI Policy Network
 - AISAP

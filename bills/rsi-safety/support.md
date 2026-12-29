@@ -10,7 +10,7 @@ party: both
 
 Source: [H.R. 11157 on congress.gov](https://www.congress.gov/bill/119th-congress/house-bill/11157/cosponsors)
 
-## Advocacy group support
+## Supporting organizations
 
 - Americans for Responsible Innovation
 

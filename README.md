@@ -47,7 +47,7 @@ Below that comes the text of the panel, in [Markdown](https://www.markdownguide.
 
 - A list in which every item starts with a bold date is shown as a timeline, in the order of the file.
 - A paragraph that starts with `Source:`, `Sources:` or an asterisk is small and grey. Write an asterisk as `\*`, because Markdown uses a plain one for formatting.
-- `## Sponsors` and `## Advocacy group support` show the number of names in the list below them. The second also gets the line "This overview may not be exhaustive."
+- `## Sponsors` and `## Supporting organizations` show the number of names in the list below them. The second also gets the line "This overview may not be exhaustive."
 
 ### Adding and removing
 

@@ -22,7 +22,7 @@ party: one
 
 Sources: [H.R. 10538 on congress.gov](https://www.congress.gov/bill/119th-congress/house-bill/10538/cosponsors); [S. 5493 on congress.gov](https://www.congress.gov/bill/119th-congress/senate-bill/5493)
 
-## Advocacy group support
+## Supporting organizations
 
 - Machine Intelligence Research Institute (MIRI)
 - PauseAI US
