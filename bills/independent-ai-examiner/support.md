@@ -10,6 +10,6 @@ Source: [S. 6004 on congress.gov](https://www.congress.gov/bill/119th-congress/s
 
 ## Advocacy group support
 
-No explicit endorsements found. Public Citizen gave a favorable statement about Kelly's package of three AI bills, which includes this one, for the press release.
+- Public Citizen (for the package of three AI bills that includes this one)
 
 Source: [Kelly's press release, December 16, 2026](https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/)

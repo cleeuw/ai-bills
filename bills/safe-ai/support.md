@@ -12,6 +12,7 @@ Source: [Sponsors' press release, December 2, 2026](https://sarajacobs.house.gov
 
 ## Advocacy group support
 
+- The AI Policy Network
 - AISAP
 - Alexander Neville Foundation
 - The Alliance for Secure AI
@@ -48,4 +49,4 @@ Source: [Sponsors' press release, December 2, 2026](https://sarajacobs.house.gov
 - Who Decides
 - Young People's Alliance
 
-Sources: [Coalition letter, December 11, 2026](https://ari.us/wp-content/uploads/2026/12/Coalition-Letter_-SAFE-AI-Act.pdf); [Sponsors' press release (Future of Life Institute)](https://sarajacobs.house.gov/news/press-releases/reps-sara-jacobs-celeste-maloy-don-beyer-release-discussion-draft-text-of-bold-bipartisan-ai-safety-legislation)
+Sources: [Coalition letter, December 11, 2026](https://ari.us/wp-content/uploads/2026/12/Coalition-Letter_-SAFE-AI-Act.pdf); [Sponsors' press release (The AI Policy Network, Future of Life Institute)](https://sarajacobs.house.gov/news/press-releases/reps-sara-jacobs-celeste-maloy-don-beyer-release-discussion-draft-text-of-bold-bipartisan-ai-safety-legislation)
