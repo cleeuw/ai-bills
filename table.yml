@@ -2,7 +2,7 @@
 
 # Text around the table
 title: Frontier AI bills compared
-intro: Eleven U.S. bills and four other proposals, side by side.
+intro: Twelve U.S. bills and four other proposals, side by side.
 progress: Work in progress. The table is being filled in one cell at a time.
 status-note: Bill statuses last checked December 24, 2026.
 
@@ -19,6 +19,7 @@ bills:
   - fair
   - american-ai-security
   - ai-safety-commission
+  - ai-risk-management-and-security
 
 proposals:
   - rmi-prohibition
