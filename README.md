@@ -46,7 +46,7 @@ Between the `---` lines:
 Below that comes the text of the panel, in [Markdown](https://www.markdownguide.org/cheat-sheet/). Some parts get their own look:
 
 - A list in which every item starts with a bold date is shown as a timeline, in the order of the file.
-- A paragraph that starts with `Source:` or `Sources:` is small and grey.
+- A paragraph that starts with `Source:`, `Sources:` or an asterisk is small and grey. Write an asterisk as `\*`, because Markdown uses a plain one for formatting.
 - `## Sponsors` and `## Advocacy group support` show the number of names in the list below them. The second also gets the line "This overview may not be exhaustive."
 
 ### Adding and removing

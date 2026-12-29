@@ -116,7 +116,7 @@ $("t").innerHTML=head+`<tbody>${body}</tbody>`;
 // Turns a cell's Markdown into the panel's HTML and gives these parts their own look:
 // - headings are all the same size, and those in `counted` show the number of names below them
 // - a list in which every item starts with a bold date (anything that ends in a year) becomes a timeline
-// - a paragraph that starts with "Source:" or "Sources:" becomes small and grey
+// - a paragraph that starts with "Source:", "Sources:" or an asterisk becomes small and grey
 const advocacy="Advocacy group support"; // gets the caveat line in every panel
 const counted=["Sponsors",advocacy];
 const panel=text=>{
@@ -134,7 +134,7 @@ const panel=text=>{
       if(b.nextSibling?.nodeType===3)b.nextSibling.data=b.nextSibling.data.replace(/^:?\s+/,"");
     }
   }
-  for(const p of d.querySelectorAll("p"))if(/^Sources?:/.test(p.textContent))p.className="src";
+  for(const p of d.querySelectorAll("p"))if(/^(Sources?:|\*)/.test(p.textContent))p.className="src";
   for(const old of d.querySelectorAll("h1,h2,h3,h4,h5,h6")){
     const h=document.createElement("h3"),next=old.nextElementSibling,name=old.textContent;
     h.append(...old.childNodes);
