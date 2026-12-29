@@ -1,6 +1,6 @@
 ---
-title: Civil penalties
-short: Fines up to $10M per day, per violation
+title: Civil fines
+short: Up to $10M per day, per violation
 ---
 Covered AI companies are subject to the following maximum fines per violation, per day:
 
