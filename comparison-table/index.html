@@ -48,8 +48,14 @@ tbody+tbody::before{content:"";display:block;height:20px}
 .c b+span{display:block;margin-top:6px}
 .slim td{height:60px}
 .slim td,.slim th{vertical-align:middle;padding-block:8px}
-.c:focus-visible{outline:0}
-.c:focus-visible::after,#x:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c:focus-visible,.r:focus-visible{outline:0}
+.c:focus-visible::after,.r:focus-visible::after,#x:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+/* A row title that opens an explanation: the whole box can be clicked, and the i shows that it can */
+.r{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.r::after{content:"";position:absolute;inset:0}
+.r svg{width:14px;height:14px;margin-left:5px;vertical-align:-2px;color:var(--mute)}
+th:hover>.r{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+th:hover>.r svg{color:var(--accent)}
 .nb{white-space:nowrap}
 /* l0 is neutral: a fact, not a rating */
 .l0{background:var(--fact);color:var(--ink)}.l1{background:#96590f}.l2{background:#bd4426}.l3{background:#8e1f2c}
@@ -88,11 +94,11 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 <p class="mute note" id="status-note"></p>
 </div></main>
 
-<aside id="dr" role="dialog" aria-label="Cell analysis" hidden><button id="x" aria-label="Close">×</button><div id="drc"></div></aside>
+<aside id="dr" role="dialog" aria-label="Details" hidden><button id="x" aria-label="Close">×</button><div id="drc"></div></aside>
 
-<!-- Turns the Markdown text of a cell into HTML: github.com/markedjs/marked -->
+<!-- Turns the Markdown text of a cell or row into HTML: github.com/markedjs/marked -->
 <script src="marked.js"></script>
-<!-- The table's content, made by build.ps1 from table.yml and bills/ -->
+<!-- The table's content, made by build.ps1 from table.yml, bills/ and rows/ -->
 <script src="content.js"></script>
 <script>
 if(typeof rows==="undefined"){
@@ -101,6 +107,7 @@ if(typeof rows==="undefined"){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const cellId=(b,r)=>b.id+"-"+r.id;
+const rowId=r=>"row-"+r.id;
 // A row without short descriptions gets lower boxes
 const slim=r=>!bills.some(b=>b.cells[r.id]?.short);
 
@@ -115,8 +122,11 @@ const cell=(b,r)=>{
   if(c&&!c.text)return `<td class="draft"><b>${esc(c.title)}</b>${c.short?`<span>${esc(c.short)}</span>`:""}</td>`;
   return c?`<td class="full l${c.level||0}${c.party?" "+c.party:""}"><button class="c" id="${cellId(b,r)}"><b>${esc(c.title)}</b>${!c.short?"":`<span>${esc(c.short).replace(/[^\s,]+ \([A-Z]-[A-Z]{2}\),?/g,'<span class="nb">$&</span>')}</span>`}</button></td>`:`<td class="empty"></td>`;
 };
+// The last word and the icon stay on one line
+const icon='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4.5M8 4.2v1.6" stroke="currentColor" stroke-width="1.7"/></svg>';
+const rowName=r=>r.text?`<button class="r" id="${rowId(r)}">${esc(r.name).replace(/\S+$/,w=>`<span class="nb">${w}${icon}</span>`)}</button>`:esc(r.name);
 const body=rows.length
-  ?rows.map(r=>`${r.gap?"</tbody><tbody>":""}<tr${slim(r)?' class="slim"':""}><th scope="row">${esc(r.name)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
+  ?rows.map(r=>`${r.gap?"</tbody><tbody>":""}<tr${slim(r)?' class="slim"':""}><th scope="row">${rowName(r)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
   :`<tr><td class="none" colspan="${bills.length+1}">No rows yet</td></tr>`;
 $("t").innerHTML=head+`<tbody>${body}</tbody>`;
 
@@ -152,18 +162,25 @@ const panel=text=>{
   return d.innerHTML;
 };
 
+// The explanation of a row: the heading comes above the list of questions in every panel
+const rowPanel=r=>panel(r.text).replace("<ul",'<h3>Questions this row looks at, where relevant</h3><ul');
+
 let last=null;
+const open=(id,html)=>{
+  $("drc").innerHTML=html;
+  last=$(id);$("dr").hidden=false;$("dr").scrollTop=0;$("x").focus();
+  history.replaceState(null,"","#"+id);
+};
 const show=id=>{
+  for(const r of rows)if(r.text&&rowId(r)===id)return open(id,`<div class="mute">About this row</div><h2>${esc(r.name)}</h2><p><b>${esc(r.question)}</b></p>${rowPanel(r)}`);
   for(const r of rows)for(const b of bills){
     const c=b.cells[r.id];
     if(!c?.text||cellId(b,r)!==id)continue;
-    $("drc").innerHTML=`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.title)}</h2>${c.short?`<p>${esc(c.short)}</p>`:""}${panel(c.text)}`;
-    last=$(id);$("dr").hidden=false;$("x").focus();
-    history.replaceState(null,"","#"+id);
+    return open(id,`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.title)}</h2>${c.short?`<p>${esc(c.short)}</p>`:""}${panel(c.text)}`);
   }
 };
 const shut=()=>{if($("dr").hidden)return;$("dr").hidden=true;history.replaceState(null,"",location.pathname+location.search);last?.focus()};
-$("t").addEventListener("click",e=>{const b=e.target.closest("button.c");if(b)show(b.id)});
+$("t").addEventListener("click",e=>{const b=e.target.closest("button.c,button.r");if(b)show(b.id)});
 $("x").addEventListener("click",shut);
 addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));

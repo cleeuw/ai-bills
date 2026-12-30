@@ -4,12 +4,13 @@ A table comparing recently proposed U.S. federal AI bills with each other and wi
 
 **View the table: https://cleeuw.github.io/ai-bills/**
 
-This is a work in progress. Select a filled cell to see details and sources. Cells with a dashed outline are first drafts without details.
+This is a work in progress. Select a filled cell to see details and sources, or the title of a row to see what it covers. Cells with a dashed outline are first drafts without details.
 
 ## Files
 
 - `table.yml`: the order of the bills and rows, and the text around the table
 - `bills/`: one folder per bill or proposal, with `bill.md` for its name and link and one file per filled cell
+- `rows/`: one file per row, with an explanation of what the row covers
 - `preview.bat`: shows the table on your own computer (Windows)
 - `build.ps1`: combines the files above into `comparison-table/content.js`, which the page reads
 - `comparison-table/`: the page itself, with the layout and code in `index.html` and [marked](https://github.com/markedjs/marked) (`marked.js`) for reading Markdown
@@ -51,8 +52,12 @@ Below the second `---` comes the text of the panel, in [Markdown](https://www.ma
 - A paragraph that starts with `Source:`, `Sources:` or an asterisk is small and grey. Write an asterisk as `\*`, because Markdown uses a plain one for formatting.
 - `## Sponsors` and `## Supporting organizations` show the number of names in the list below them. The second also gets the line "This overview may not be exhaustive."
 
+### Row explanations
+
+`rows/status.md` is the text that opens when you select the title of the Status row. It contains only Markdown, without `---` lines: one or two sentences on what the row covers, then a list of questions. The page puts the heading "Questions this row looks at, where relevant" above the list. The row's name and the question below it come from `table.yml`.
+
 ### Adding and removing
 
 - **Cell:** add or delete its file. A missing file is an empty cell.
 - **Bill:** add or delete its folder and its line in `table.yml`. A new folder needs a `bill.md`; copy one from another folder. If the number of bills changes, update the `intro` line too.
-- **Row:** add or delete its line in `table.yml`. An empty line between two rows gives some extra space there on the page. A row called "Some other row" reads `some-other-row.md` in each folder, so if you rename a row, rename its files as well. The preview lists files that don't belong to any row.
+- **Row:** add or delete its line in `table.yml`. An empty line between two rows gives some extra space there on the page. A row called "Some other row" reads `some-other-row.md` in each folder, and its explanation is `rows/some-other-row.md`, so if you rename a row, rename its files as well. A row without an explanation has a title that can't be selected. The preview lists files that don't belong to any row.
