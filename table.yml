@@ -35,9 +35,8 @@ rows:
   - Support: Who is behind it?
   - Approach: What is the main way it keeps AI safe?
 
-  - Covered models: Which AI systems count?
-  - Covered developers: Which companies have duties?
-  - Covered risks: Which dangers count, and how severe must they be?
+  - Coverage: Which models and developers do the rules apply to?
+  - Risks: Which dangers count, and how severe must they be?
 
   - Before release: Which rules apply from training up to release?
   - Automated AI R&D: What applies when AI is used to build AI?
