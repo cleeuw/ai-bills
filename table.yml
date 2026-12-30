@@ -41,6 +41,7 @@ rows:
 
   - Before release: Which rules apply from training up to release?
   - Automated AI R&D: What applies when AI is used to build AI?
+  - Security: Must developers protect their models from theft?
   - Open weights: How is releasing model weights treated?
   - Incident reporting: What must be reported, and how fast?
 
