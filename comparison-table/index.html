@@ -32,6 +32,14 @@ thead td:first-child{width:150px}
 th small{display:block;font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-top:3px}
 .group{border-bottom:3px solid var(--ink)}
 .prop{border-color:var(--accent)}
+/* A copy of the column titles that stays at the top of the window. The table scrolls sideways in its own box, so its real titles can't do that. The copy takes up no space and only shows once the real titles are out of view. */
+#top{position:sticky;top:0;height:0;z-index:2;visibility:hidden}
+#top.on{visibility:visible}
+#top>div{overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--rule)}
+#top>div::-webkit-scrollbar{display:none}
+/* To stay low, the copy leaves out the bill numbers and keeps only the colored line of each group */
+#top small{display:none}
+#top .group{padding:0;font-size:0}
 tr>:first-child:not(.none){position:sticky;left:0;z-index:1;background:var(--bg)}
 /* The box is the table cell itself, so a row always grows to fit its text. No percentage heights here. */
 td{padding:0}
@@ -105,6 +113,7 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 
 <main class="band"><div class="wrap wide">
 <details id="view" hidden><summary>Show or hide rows and columns<span id="hidden-count" role="status"></span></summary><div class="sets" id="sets"></div></details>
+<div id="top" aria-hidden="true"><div tabindex="-1"><table></table></div></div>
 <div class="scroll"><table id="t"></table></div>
 </div></main>
 
@@ -145,6 +154,25 @@ let hidden=new Set();
 try{hidden=new Set(JSON.parse(localStorage.getItem(store)))}catch{}
 for(const key of hidden)if(![...bills.map(col),...rows.map(row)].includes(key))hidden.delete(key);
 
+// The copy of the column titles: shown once the real ones have moved up that far, and scrolled sideways together with the table
+const box=$("t").parentNode,topBox=$("top").firstElementChild,topTable=topBox.firstElementChild;
+const stick=()=>{
+  const head=$("t").tHead,on=!!head&&head.getBoundingClientRect().bottom<topBox.offsetHeight;
+  $("top").classList.toggle("on",on);
+  // Keeps a cell that gets the focus from ending up behind the titles
+  document.documentElement.style.scrollPaddingTop=head?topBox.offsetHeight+8+"px":"";
+};
+const follow=(from,to)=>{
+  // Skips the event that comes from setting the position here, so the two don't pull each other back
+  if(from.scrollLeft===from.set)return;
+  to.scrollLeft=from.scrollLeft;
+  from.set=null;to.set=to.scrollLeft;
+};
+box.addEventListener("scroll",()=>follow(box,topBox));
+topBox.addEventListener("scroll",()=>follow(topBox,box));
+addEventListener("scroll",stick,{passive:true});
+addEventListener("resize",stick);
+
 const draw=()=>{
   const cols=bills.filter(b=>!hidden.has(col(b)));
   const group=(name,list,cls)=>list.length?`<th class="group${cls}" colspan="${list.length}" scope="colgroup">${name}</th>`:"";
@@ -165,6 +193,11 @@ const draw=()=>{
   $("t").style.minWidth=154+n*150+"px";
   $("t").style.width=`min(100%,${154+n*400}px)`;
   $("t").innerHTML=(cols.length?head:"")+`<tbody>${none?`<tr><td class="none" colspan="${n+1}">${none}</td></tr>`:body}</tbody>`;
+  topTable.style.cssText=$("t").style.cssText;
+  topTable.innerHTML=cols.length?head:"";
+  for(const a of topTable.querySelectorAll("a"))a.tabIndex=-1;
+  topBox.scrollLeft=box.scrollLeft;
+  stick();
 };
 
 const sets=[["All U.S. bills",bills.filter(b=>!b.proposal),col],["All proposals",bills.filter(b=>b.proposal),col],["All rows",rows,row]].filter(([,list])=>list.length);
