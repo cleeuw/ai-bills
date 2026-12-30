@@ -42,7 +42,7 @@ Between the `---` lines:
 - `title`: the text in the table, and the heading of the panel that opens when you select the cell
 - `short` (optional): a short description below the title
 - `party` (optional, for the Support row): `one` or `both`, which sets the color
-- `level` (optional): `0` to `3`, which sets the color; `0`, neutral, is the default
+- `level` (optional): our rating of how well the bill handles the topic of the row, which sets the color: `weak`, `limited`, `good`, `strong` or `not addressed`. Explain it under `## Assessment` in the panel text. Without this line the cell is not rated and stays neutral
 
 A cell without any text below the second `---` is shown with a dashed outline and doesn't open a panel.
 

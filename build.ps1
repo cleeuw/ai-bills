@@ -12,6 +12,8 @@ $utf8 = New-Object Text.UTF8Encoding($false, $true)
 
 $textKeys = 'title', 'intro', 'progress', 'status-note'
 $listKeys = 'bills', 'proposals', 'rows'
+# comparison-table/index.html has the same list
+$levels = 'weak', 'limited', 'good', 'strong', 'not addressed'
 
 function Add-Problem([string]$file, [string]$message) { $script:problems += , @($file, $message) }
 
@@ -214,7 +216,8 @@ function Build-Content {
         $cell = Read-Markdown $file @('title') @('short', 'party', 'level')
         if (-not $cell) { continue }
         if ('', 'one', 'both' -cnotcontains $cell['party']) { Add-Problem $file "party must be `"one`" or `"both`", not `"$($cell['party'])`"." }
-        if ($cell['level'] -notmatch '^[0-3]?$') { Add-Problem $file "level must be 0, 1, 2 or 3, not `"$($cell['level'])`"." }
+        if ($cell['level'] -and $levels -cnotcontains $cell['level']) { Add-Problem $file "level must be $($levels -join ', '), not `"$($cell['level'])`"." }
+        if ($cell['level'] -and -not $cell['text']) { $notes += "$($file): the level is not shown, because the cell has no text below the second ---." }
         $parts = foreach ($key in 'title', 'short', 'party', 'level', 'text') { "$($key):$(ConvertTo-JsString $cell[$key])" }
         $cells += "    $(ConvertTo-JsString $row.id):{$($parts -join ',')}"
       }
