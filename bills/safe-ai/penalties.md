@@ -11,6 +11,8 @@ Covered AI companies are subject to the following maximum fines per violation, p
 For violations related to the safety framework or the federal minimum safety requirements, there is an opportunity to remedy the problem before penalties apply.
 Exceptions include knowing violations, and skipping a required evaluation or mitigation before deploying a model.
 
+The bill also introduces a liability regime. If a model behaves in a way that causes reasonably foreseeable injuries, and this behavior was not intended by the user, then the developer is liable and can be sued.
+
 The bill creates no new crimes, but the existing federal law on false statements to the government still applies to knowingly and willfully lying to the governing body (CAISI).
 This could lead to criminal prosecution and at most 5 years of imprisonment.
 
