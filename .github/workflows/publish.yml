@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - bills/**
+      - rows/**
       - table.yml
       - build.ps1
       - comparison-table/**
