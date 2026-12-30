@@ -24,8 +24,8 @@ bills:
 proposals:
   - rmi-prohibition
   - miri-agreement
-  - hardwired-pause
   - conditional-ai-safety-treaty
+  - hardwired-pause
 
 # Rows, from top to bottom, as "name: question".
 # The name gives the file name of the cells: "Status" reads status.md in each folder, "Some other row" would read some-other-row.md.
