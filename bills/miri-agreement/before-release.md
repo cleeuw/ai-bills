@@ -1,4 +1,4 @@
 ---
-title: Training needs approval
+title: Approval before training above 10^22 operations
 ---
 

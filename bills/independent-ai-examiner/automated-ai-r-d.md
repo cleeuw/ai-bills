@@ -1,4 +1,4 @@
 ---
-title: Reporting, limits possible
+title: Examined, can be halted
 ---
 

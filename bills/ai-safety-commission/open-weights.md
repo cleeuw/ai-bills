@@ -1,4 +1,4 @@
 ---
-title: Extra release rules
+title: Extra evaluation, no blanket ban
 ---
 

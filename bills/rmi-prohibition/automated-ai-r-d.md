@@ -1,4 +1,4 @@
 ---
-title: Banned
+title: Banned if largely independent of humans
 ---
 

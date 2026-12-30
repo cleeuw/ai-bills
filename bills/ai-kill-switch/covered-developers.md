@@ -1,4 +1,4 @@
 ---
-title: $500M a year in revenue
+title: $500M a year in revenue from the model
 ---
 

@@ -1,4 +1,4 @@
 ---
-title: Not addressed
+title: No specific rules
 ---
 
