@@ -102,6 +102,9 @@ th:hover>.r svg{color:var(--accent)}
 .ev b{display:block;font-size:14px;font-weight:600;color:var(--mute)}
 blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-size:15px}
 #x{float:right;width:44px;height:44px;font:22px/1 Inter,sans-serif;background:none;border:0;color:inherit;cursor:pointer}
+/* Shown after following a link from another panel */
+#back{display:block;min-height:44px;margin:0 0 8px;padding:0;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;color:inherit;background:none;border:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:pointer}
+#dr a:focus-visible,#back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(max-width:700px){#dr{inset:auto 0 0 0;width:100%;max-height:75vh;border-left:0;border-top:3px solid var(--ink)}}
 </style>
 </head>
@@ -272,26 +275,60 @@ const panel=text=>{
 // The explanation of a row: the heading comes above the list of questions in every panel
 const rowPanel=r=>panel(r.text).replace("<ul",'<h3>Questions this row looks at, where relevant</h3><ul');
 
-let last=null;
-const open=(id,html)=>{
-  $("drc").innerHTML=html;
-  last=id;$("dr").hidden=false;$("dr").scrollTop=0;$("x").focus();
-  history.replaceState(null,"","#"+id);
-};
-const show=id=>{
-  for(const r of rows)if(r.text&&rowId(r)===id)return open(id,`<div class="mute">About this row</div><h2>${esc(r.name)}</h2><p><b>${esc(r.question)}</b></p>${rowPanel(r)}`);
+// The name and contents of a panel. A cell without panel text can't be opened from the table, but a link in another panel can lead to it.
+const find=id=>{
+  for(const r of rows)if(r.text&&rowId(r)===id)return {name:r.name,html:`<div class="mute">About this row</div><h2>${esc(r.name)}</h2><p><b>${esc(r.question)}</b></p>${rowPanel(r)}`};
   for(const r of rows)for(const b of bills){
     const c=b.cells[r.id];
-    if(!c?.text||cellId(b,r)!==id)continue;
-    return open(id,`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.title)}</h2>${c.short?`<p>${esc(c.short)}</p>`:""}${panel(c.text)}`);
+    if(!c||cellId(b,r)!==id)continue;
+    const name=`${b.name} · ${r.name}`;
+    return {name,html:`<div class="mute">${esc(name)}</div><h2>${esc(c.title)}</h2>${c.short?`<p>${esc(c.short)}</p>`:""}${c.text?panel(c.text):'<p class="mute">This cell is a first draft, without details yet.</p>'}`};
   }
 };
-const shut=()=>{if($("dr").hidden)return;$("dr").hidden=true;history.replaceState(null,"",location.pathname+location.search);$(last)?.focus()};
-$("t").addEventListener("click",e=>{const b=e.target.closest("button.c,button.r");if(b)show(b.id)});
+// Following a link from one panel to another adds a step to the browser's history, so the browser's own Back button works too.
+// Each step remembers `from`, the panel the reader came from, and once a link is followed also `to`, where it led, and `at`, how far the panel was scrolled.
+// The table stays where it is during these steps. Without this, the browser would jump to the cell and take the focus there.
+// Refreshing or leaving the page and coming back should still restore the position, so that is switched on again when the page closes.
+addEventListener("pageshow",()=>history.scrollRestoration="manual");
+addEventListener("pagehide",()=>history.scrollRestoration="auto");
+let last=null,start=null; // the panel that is open, and the one that was opened from the table
+const show=(id,step=null)=>{
+  const p=find(id);
+  if(!p)return;
+  const from=step?.from&&find(step.from);
+  $("drc").innerHTML=(from?`<button id="back" type="button">← Back to ${esc(from.name)}</button>`:"")+p.html;
+  last=id;$("dr").hidden=false;
+  history.replaceState(step,"","#"+id);
+  const link=step?.to&&$("drc").querySelector(`a[href="#${CSS.escape(step.to)}"]`);
+  $("dr").scrollTop=link?step.at:0;
+  (link||$("x")).focus({preventScroll:true});
+};
+const shut=()=>{
+  if($("dr").hidden)return;
+  $("dr").hidden=true;
+  history.replaceState(null,"",location.pathname+location.search);
+  // The last panel's cell may be hidden or not selectable
+  ($(last)||$(start))?.focus();
+};
+$("t").addEventListener("click",e=>{const b=e.target.closest("button.c,button.r");if(b)show(start=b.id)});
+$("drc").addEventListener("click",e=>{
+  if(e.target.closest("#back"))return history.back();
+  const a=e.target.closest('a[href^="#"]');
+  // With one of these keys the browser opens the link in a new tab or window
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const to=a.getAttribute("href").slice(1);
+  history.replaceState({...history.state,to,at:$("dr").scrollTop},"");
+  history.pushState(null,"","#"+to);
+  show(to,{from:last});
+});
 $("x").addEventListener("click",shut);
 addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
-addEventListener("hashchange",()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+addEventListener("popstate",e=>{
+  const id=location.hash.slice(1);
+  id?show(id,e.state):$("dr").hidden=true;
+});
+show(location.hash.slice(1),history.state);
 }
 </script>
 </body>
