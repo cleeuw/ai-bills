@@ -84,9 +84,10 @@ th:hover>.r svg{color:var(--accent)}
 /* On wide screens the rows take two columns, so the table stays in view */
 @media(min-width:1280px){.sets fieldset:last-of-type{grid-column:span 2}.sets fieldset:last-of-type div{columns:2;column-gap:32px}}
 .sets input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
-#reset{justify-self:start;align-self:start;padding:10px 16px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--mute);cursor:pointer}
+#showing{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:none;margin-bottom:8px}
+#all,#reset{justify-self:start;padding:10px 16px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--mute);cursor:pointer}
 #reset:disabled{opacity:.5;cursor:default}
-#view :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#view :focus-visible,#all:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 /* Detail drawer */
 #dr{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--panel);border-left:3px solid var(--ink);padding:20px 22px 40px;overflow-y:auto;z-index:10}
@@ -112,7 +113,8 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 </div></header>
 
 <main class="band"><div class="wrap wide">
-<details id="view" hidden><summary>Show or hide rows and columns<span id="hidden-count" role="status"></span></summary><div class="sets" id="sets"></div></details>
+<p id="showing"><span id="count" role="status"></span><button id="all" type="button" hidden>Show everything</button></p>
+<details id="view" hidden><summary>Show or hide rows and columns</summary><div class="sets" id="sets"></div></details>
 <div id="top" aria-hidden="true"><div tabindex="-1"><table></table></div></div>
 <div class="scroll"><table id="t"></table></div>
 </div></main>
@@ -147,11 +149,14 @@ const cell=(b,r)=>{
 const icon='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4.5M8 4.2v1.6" stroke="currentColor" stroke-width="1.7"/></svg>';
 const rowName=r=>r.text?`<button class="r" id="${rowId(r)}">${esc(r.name).replace(/\S+$/,w=>`<span class="nb">${w}${icon}</span>`)}</button>`:esc(r.name);
 
-// What the visitor has hidden, as "col:<bill>" and "row:<row>". The browser remembers it, so new bills and rows always start out visible.
+// What is hidden, as "col:<bill>" and "row:<row>". At first that is every column after the first few.
+// The browser remembers a visitor's own choice, and bills and rows added after that start out visible.
+const shownAtFirst=4;
 const store="ai-bills-hidden";
 const col=b=>"col:"+b.id,row=r=>"row:"+r.id;
-let hidden=new Set();
-try{hidden=new Set(JSON.parse(localStorage.getItem(store)))}catch{}
+const byDefault=()=>new Set(bills.slice(shownAtFirst).map(col));
+let hidden=byDefault();
+try{const saved=JSON.parse(localStorage.getItem(store));if(Array.isArray(saved))hidden=new Set(saved)}catch{}
 for(const key of hidden)if(![...bills.map(col),...rows.map(row)].includes(key))hidden.delete(key);
 
 // The copy of the column titles: shown once the real ones have moved up that far, and scrolled sideways together with the table
@@ -201,7 +206,8 @@ const draw=()=>{
 };
 
 const sets=[["All U.S. bills",bills.filter(b=>!b.proposal),col],["All proposals",bills.filter(b=>b.proposal),col],["All rows",rows,row]].filter(([,list])=>list.length);
-$("sets").innerHTML=sets.map(([name,list,key],i)=>`<fieldset aria-label="${name.slice(4)}"><label class="all"><input type="checkbox" data-all="${i}">${name}</label><div>${list.map((x,j)=>`<label${x.gap&&j?' class="gap"':""}><input type="checkbox" data-key="${esc(key(x))}">${esc(x.name)}</label>`).join("")}</div></fieldset>`).join("")+'<button id="reset" type="button">Show everything</button>';
+$("sets").innerHTML=sets.map(([name,list,key],i)=>`<fieldset aria-label="${name.slice(4)}"><label class="all"><input type="checkbox" data-all="${i}">${name}</label><div>${list.map((x,j)=>`<label${x.gap&&j?' class="gap"':""}><input type="checkbox" data-key="${esc(key(x))}">${esc(x.name)}</label>`).join("")}</div></fieldset>`).join("")+'<button id="reset" type="button">Back to default view</button>';
+const isDefault=()=>{const d=byDefault();return d.size===hidden.size&&[...d].every(k=>hidden.has(k))};
 const sync=()=>{
   for(const box of $("sets").querySelectorAll("[data-key]"))box.checked=!hidden.has(box.dataset.key);
   sets.forEach(([,list,key],i)=>{
@@ -209,12 +215,14 @@ const sync=()=>{
     box.checked=!off;
     box.indeterminate=off>0&&off<list.length;
   });
-  $("hidden-count").textContent=hidden.size?` (${hidden.size} hidden)`:"";
-  $("reset").disabled=!hidden.size;
+  const parts=sets.map(([name,list,key])=>[list.filter(x=>!hidden.has(key(x))).length,list.length,name.slice(4)]).filter(([on,of])=>on<of).map(([on,of,name])=>`${on} of ${of} ${name}`);
+  $("count").textContent=parts.length?`Showing ${parts.join(", ").replace(/, ([^,]*)$/," and $1")}.`:"";
+  $("all").hidden=!hidden.size;
+  $("reset").disabled=isDefault();
   draw();
 };
 const changed=()=>{
-  try{localStorage.setItem(store,JSON.stringify([...hidden]))}catch{}
+  try{isDefault()?localStorage.removeItem(store):localStorage.setItem(store,JSON.stringify([...hidden]))}catch{}
   sync();
 };
 $("sets").addEventListener("change",e=>{
@@ -223,7 +231,9 @@ $("sets").addEventListener("change",e=>{
   for(const k of keys)e.target.checked?hidden.delete(k):hidden.add(k);
   changed();
 });
-$("reset").addEventListener("click",()=>{hidden.clear();changed();$("view").firstElementChild.focus()});
+// Both buttons go away or switch off after a click, so the focus moves on
+$("all").addEventListener("click",()=>{hidden.clear();changed();$("view").firstElementChild.focus()});
+$("reset").addEventListener("click",()=>{hidden=byDefault();changed();$("view").firstElementChild.focus()});
 $("view").hidden=false;
 sync();
 
