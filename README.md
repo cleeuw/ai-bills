@@ -55,4 +55,4 @@ Below the second `---` comes the text of the panel, in [Markdown](https://www.ma
 
 - **Cell:** add or delete its file. A missing file is an empty cell.
 - **Bill:** add or delete its folder and its line in `table.yml`. A new folder needs a `bill.md`; copy one from another folder. If the number of bills changes, update the `intro` line too.
-- **Row:** add or delete its line in `table.yml`. A row called "Some other row" reads `some-other-row.md` in each folder, so if you rename a row, rename its files as well. The preview lists files that don't belong to any row.
+- **Row:** add or delete its line in `table.yml`. An empty line between two rows gives some extra space there on the page. A row called "Some other row" reads `some-other-row.md` in each folder, so if you rename a row, rename its files as well. The preview lists files that don't belong to any row.
