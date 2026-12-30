@@ -70,15 +70,36 @@ function Read-Markdown([string]$file, [string[]]$required, [string[]]$optional) 
   return $fields
 }
 
-# Returns the Markdown text of a file, starting at the given line
+# Turns the address of a link to another cell's file, such as ../frontier/penalties.md, into its path from the main folder
+function Resolve-Link([string]$file, [string]$address) {
+  $parts = @($file -split '/' | Select-Object -SkipLast 1)
+  foreach ($part in $address -split '/') {
+    if ($part -eq '.') { continue }
+    if ($part -ne '..') { $parts += $part; continue }
+    if (-not $parts.Count) { return '' }
+    $parts = @($parts | Select-Object -SkipLast 1)
+  }
+  return ($parts -join '/').ToLowerInvariant()
+}
+
+# Returns the Markdown text of a file, starting at the given line.
+# Links to the file of another cell become links to its panel; Build-Content checks afterwards that the cells exist.
 function Get-Text([string]$file, [string[]]$lines, [int]$start) {
   # Links that would show up as plain text on the page
   $link = '\]\(https?://(?:[^\s()]|\([^\s()]*\))+\)'
+  $cellLink = '\]\(([^\s():]+\.md)\)'
   $body = @()
   for ($i = $start; $i -lt $lines.Count; $i++) {
-    $body += $lines[$i]
-    $rest = $lines[$i] -replace $link, ''
-    if ($rest -match '\]\s*\(') { Add-Problem $file "line $($i + 1) has a link that is not written as [text](https://address), without spaces in the address." }
+    $line = $lines[$i]
+    foreach ($match in [regex]::Matches($line, $cellLink)) {
+      $address = $match.Groups[1].Value
+      $target = Resolve-Link $file $address
+      $script:cellLinks += @{ file = $file; line = $i + 1; address = $address; target = $target }
+      $line = $line.Replace($match.Value, "](#$($target -replace '^bills/|\.md$', '' -replace '/', '-'))")
+    }
+    $body += $line
+    $rest = $lines[$i] -replace $link, '' -replace $cellLink, ''
+    if ($rest -match '\]\s*\(') { Add-Problem $file "line $($i + 1) has a link that is not written as [text](https://address) or, for another cell, [text](../bill/row.md), without spaces in the address." }
   }
   return ($body -join "`n").Trim()
 }
@@ -125,6 +146,8 @@ function ConvertTo-JsString([string]$text) {
 # Writes content.js and returns $true, or lists the problems and returns $false
 function Build-Content {
   $script:problems = @()
+  $script:cellLinks = @()
+  $cellFiles = @{}
   $notes = @()
   $table = Read-Table
 
@@ -187,6 +210,7 @@ function Build-Content {
         if (-not $files.ContainsKey($name)) { continue }
         $file = $files[$name]
         $files.Remove($name)
+        $cellFiles["bills/$id/$name"] = $true
         $cell = Read-Markdown $file @('title') @('short', 'party', 'level')
         if (-not $cell) { continue }
         if ('', 'one', 'both' -cnotcontains $cell['party']) { Add-Problem $file "party must be `"one`" or `"both`", not `"$($cell['party'])`"." }
@@ -205,6 +229,10 @@ function Build-Content {
   }
   foreach ($id in $folders.Keys | Sort-Object) {
     if ($listed.Count -and -not $listed.ContainsKey($id)) { $notes += "bills/$($folders[$id].Name): not shown, because table.yml does not list this folder." }
+  }
+
+  foreach ($link in $script:cellLinks) {
+    if (-not $cellFiles.ContainsKey($link.target)) { Add-Problem $link.file "line $($link.line) links to $($link.address), but the table has no such cell. A link to another cell looks like ../frontier/penalties.md." }
   }
 
   foreach ($note in $notes) { Write-Host "Note: $note" -ForegroundColor Yellow }

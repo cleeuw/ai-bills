@@ -52,6 +52,8 @@ Below the second `---` comes the text of the panel, in [Markdown](https://www.ma
 - A paragraph that starts with `Source:`, `Sources:` or an asterisk is small and grey. Write an asterisk as `\*`, because Markdown uses a plain one for formatting.
 - `## Sponsors` and `## Supporting organizations` show the number of names in the list below them. The second also gets the line "This overview may not be exhaustive."
 
+To link to another cell, use the path to its file: `[FRONTIER Act 2.0](../frontier/penalties.md)`, or just `penalties.md` for a cell of the same bill. On the page the link opens that cell's panel, with a way back, even if its column or row is hidden. It also works for a cell without panel text. If the cell doesn't exist, the preview says so. In a row explanation, the path is `../bills/frontier/penalties.md`.
+
 ### Row explanations
 
 `rows/status.md` is the text that opens when you select the title of the Status row. It contains only Markdown, without `---` lines: one or two sentences on what the row covers, then a list of questions. The page puts the heading "Questions this row looks at, where relevant" above the list. The row's name and the question below it come from `table.yml`.
