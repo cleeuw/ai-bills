@@ -1,0 +1,4 @@
+---
+title: Regulation ruled out
+---
+
