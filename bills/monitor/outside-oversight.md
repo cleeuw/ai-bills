@@ -1,0 +1,3 @@
+---
+title: Resident private monitors
+---

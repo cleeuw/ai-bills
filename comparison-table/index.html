@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 .band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
 .band+.band{padding-top:0}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3,th,.c b{font-family:"Inter Tight",system-ui,sans-serif}
+h1,h2,h3,th,.c b,.draft b{font-family:"Inter Tight",system-ui,sans-serif}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px}
 h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 8px}
 p{margin:0 0 12px;max-width:68ch}
@@ -53,6 +53,9 @@ tbody td{height:104px;vertical-align:top}
 .l0{background:var(--fact);color:var(--ink)}.l1{background:#96590f}.l2{background:#bd4426}.l3{background:#8e1f2c}
 /* Support row: two tints of equal lightness, so neither reads as the better grade. No red or blue, which would read as party colours. one = one party, whichever it is */
 .both{background:var(--both)}.one{background:var(--one)}
+.draft{background:none;outline:1px dashed var(--mute);outline-offset:-1px;padding:12px;font:14px/1.45 Inter,system-ui,sans-serif}
+.draft b{display:block;font-size:16px;line-height:1.25}
+.draft b+span{display:block;margin-top:6px}
 .full:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 
 /* Detail drawer */
@@ -106,6 +109,8 @@ const head=`<thead><tr><td style="height:auto"></td><th class="group" colspan="$
 <tr><td></td>${bills.map(b=>`<th scope="col"><a href="${esc(b.link)}">${esc(b.name)}</a><small>${esc(b.note)}</small></th>`).join("")}</tr></thead>`;
 const cell=(b,r)=>{
   const c=b.cells[r.id];
+  // Without panel text there is nothing to open, so the cell is not a button
+  if(c&&!c.text)return `<td class="draft"><b>${esc(c.title)}</b>${c.short?`<span>${esc(c.short)}</span>`:""}</td>`;
   return c?`<td class="full l${c.level||0}${c.party?" "+c.party:""}"><button class="c" id="${cellId(b,r)}"><b>${esc(c.title)}</b>${!c.short?"":`<span>${esc(c.short).replace(/[^\s,]+ \([A-Z]-[A-Z]{2}\),?/g,'<span class="nb">$&</span>')}</span>`}</button></td>`:`<td class="empty"></td>`;
 };
 const body=rows.length
@@ -149,7 +154,7 @@ let last=null;
 const show=id=>{
   for(const r of rows)for(const b of bills){
     const c=b.cells[r.id];
-    if(!c||cellId(b,r)!==id)continue;
+    if(!c?.text||cellId(b,r)!==id)continue;
     $("drc").innerHTML=`<div class="mute">${esc(b.name)} · ${esc(r.name)}</div><h2>${esc(c.title)}</h2>${c.short?`<p>${esc(c.short)}</p>`:""}${panel(c.text)}`;
     last=$(id);$("dr").hidden=false;$("x").focus();
     history.replaceState(null,"","#"+id);

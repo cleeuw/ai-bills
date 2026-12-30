@@ -4,7 +4,7 @@ A table comparing recently proposed U.S. federal AI bills with each other and wi
 
 **View the table: https://cleeuw.github.io/ai-bills/**
 
-This is a work in progress. Select a filled cell to see details and sources.
+This is a work in progress. Select a filled cell to see details and sources. Cells with a dashed outline are first drafts without details.
 
 ## Files
 
@@ -43,7 +43,9 @@ Between the `---` lines:
 - `party` (optional, for the Support row): `one` or `both`, which sets the color
 - `level` (optional): `0` to `3`, which sets the color; `0`, neutral, is the default
 
-Below that comes the text of the panel, in [Markdown](https://www.markdownguide.org/cheat-sheet/). Some parts get their own look:
+A cell without any text below the second `---` is shown with a dashed outline and doesn't open a panel.
+
+Below the second `---` comes the text of the panel, in [Markdown](https://www.markdownguide.org/cheat-sheet/). Some parts get their own look:
 
 - A list in which every item starts with a bold date is shown as a timeline, in the order of the file.
 - A paragraph that starts with `Source:`, `Sources:` or an asterisk is small and grey. Write an asterisk as `\*`, because Markdown uses a plain one for formatting.

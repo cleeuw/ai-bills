@@ -3,7 +3,7 @@
 # Text around the table
 title: Frontier AI bills compared
 intro: A comparison of proposals for (federal) U.S. regulation of frontier AI systems. Some proposals for international governance are also included.
-progress: Work in progress.
+progress: Work in progress. Cells with a dashed outline are first drafts without details.
 status-note: Bill statuses last checked December 29, 2026.
 
 # Columns, from left to right. Each line is the name of a folder in bills/.
@@ -33,3 +33,18 @@ rows:
   - Status: How far along is it?
   - Support: Who is behind it?
   - Penalties: What happens to violators?
+  - Approach: What is the main way it keeps AI safe?
+  - Timing: When do the rules start, and do they expire?
+  - Covered models: Which AI systems count?
+  - Covered developers: Which companies have duties?
+  - Covered risks: Which dangers count, and how severe must they be?
+  - Before release: Which rules apply from training up to release?
+  - Open weights: How is releasing model weights treated?
+  - Automated AI R&D: What applies when AI is used to build AI?
+  - Incident reporting: What must be reported, and how fast?
+  - Outside oversight: Who checks compliance, and how closely?
+  - Regulator: Who is in charge, and how independent and well funded are they?
+  - Power to halt: When can the government stop a model, and on what evidence?
+  - Adaptability: How fast can the rules change, and who decides?
+  - Whistleblowers: How are employees who speak up protected?
+  - State laws: What happens to state AI laws?
