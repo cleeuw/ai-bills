@@ -24,7 +24,6 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 
 /* Scorecard */
 .scroll{padding-bottom:12px}
-.note{font-size:14px;margin:0}
 table{border-collapse:separate;border-spacing:4px;table-layout:fixed}
 th{text-align:left;font-size:15px;font-weight:700;line-height:1.25;padding:8px 12px 8px 0}
 thead th{vertical-align:bottom;padding:8px 12px}
@@ -101,13 +100,12 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 <header class="band"><div class="wrap wide">
 <h1 id="title">Frontier AI bills compared</h1>
 <p id="intro"></p>
-<p class="mute" id="progress"></p>
+<p class="mute"><span id="progress"></span> <span id="status-note"></span></p>
 </div></header>
 
 <main class="band"><div class="wrap wide">
 <details id="view" hidden><summary>Show or hide rows and columns<span id="hidden-count" role="status"></span></summary><div class="sets" id="sets"></div></details>
 <div class="scroll"><table id="t"></table></div>
-<p class="mute note" id="status-note"></p>
 </div></main>
 
 <aside id="dr" role="dialog" aria-label="Details" hidden><button id="x" aria-label="Close">×</button><div id="drc"></div></aside>
