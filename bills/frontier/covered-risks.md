@@ -1,3 +1,3 @@
 ---
-title: 50+ casualties or $1B
+title: Five risk types, 50+ casualties or $1B
 ---
