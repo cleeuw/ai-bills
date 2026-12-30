@@ -1,4 +1,4 @@
 ---
-title: 10^26 operations, other criteria possible
+title: 10^26 operations or capability
 ---
 

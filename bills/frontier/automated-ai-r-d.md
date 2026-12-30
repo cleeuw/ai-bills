@@ -1,3 +1,3 @@
 ---
-title: Risk reports
+title: Reporting
 ---

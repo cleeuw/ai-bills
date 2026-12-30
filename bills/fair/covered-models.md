@@ -1,4 +1,4 @@
 ---
-title: General-purpose AI, stricter if systemic risk
+title: General-purpose AI, stricter if high-risk
 ---
 

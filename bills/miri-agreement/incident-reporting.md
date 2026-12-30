@@ -1,4 +1,4 @@
 ---
-title: Prohibited training runs, no deadline
+title: No deadline given
 ---
 

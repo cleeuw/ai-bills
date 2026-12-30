@@ -1,4 +1,4 @@
 ---
-title: Retaliation banned, can sue
+title: Retaliation banned, with legal remedy
 ---
 

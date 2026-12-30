@@ -1,3 +1,3 @@
 ---
-title: Company safety plans, inspected
+title: Company safety plans
 ---

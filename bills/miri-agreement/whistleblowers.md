@@ -1,4 +1,4 @@
 ---
-title: Broad protection, including asylum
+title: Retaliation banned
 ---
 

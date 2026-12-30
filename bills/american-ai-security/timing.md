@@ -1,4 +1,4 @@
 ---
-title: Rules within 6 months
+title: Rules within 180 days
 ---
 

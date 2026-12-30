@@ -1,4 +1,4 @@
 ---
-title: Superintelligence and steps toward it
+title: Superintelligence and its precursors
 ---
 

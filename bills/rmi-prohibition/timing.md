@@ -1,4 +1,4 @@
 ---
-title: Rules within 30 days, ban after 60
+title: Ban after 60 days
 ---
 

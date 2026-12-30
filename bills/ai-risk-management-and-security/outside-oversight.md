@@ -1,4 +1,4 @@
 ---
-title: Access before release only
+title: Only before release
 ---
 

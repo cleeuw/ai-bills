@@ -1,4 +1,4 @@
 ---
-title: Yearly review, faster if urgent
+title: Immediate if urgent
 ---
 

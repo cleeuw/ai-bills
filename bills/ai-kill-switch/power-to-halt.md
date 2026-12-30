@@ -1,4 +1,4 @@
 ---
-title: Yes, after an incident, no time limit
+title: Yes, no time limit
 ---
 

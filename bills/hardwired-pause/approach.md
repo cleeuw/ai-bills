@@ -1,4 +1,4 @@
 ---
-title: Training ban, enforced through chips
+title: Training cap, enforced through chips
 ---
 

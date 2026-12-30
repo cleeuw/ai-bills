@@ -1,4 +1,4 @@
 ---
-title: Secretary of Commerce
+title: Commerce Department
 ---
 

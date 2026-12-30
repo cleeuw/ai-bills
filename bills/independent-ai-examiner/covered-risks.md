@@ -1,4 +1,4 @@
 ---
-title: National security, no number
+title: National security
 ---
 

@@ -1,4 +1,4 @@
 ---
-title: Screening and testing rules
+title: Testing, no approval needed
 ---
 

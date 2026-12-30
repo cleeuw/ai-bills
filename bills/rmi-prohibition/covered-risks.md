@@ -1,4 +1,4 @@
 ---
-title: Runaway AI and its precursors
+title: Superintelligence and its precursors
 ---
 

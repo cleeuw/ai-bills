@@ -1,4 +1,4 @@
 ---
-title: Recommended, no details
+title: No deadline given
 ---
 

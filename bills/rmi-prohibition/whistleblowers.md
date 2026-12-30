@@ -1,4 +1,4 @@
 ---
-title: Retaliation banned, complaint to Labor Department
+title: Retaliation banned, with legal remedy
 ---
 

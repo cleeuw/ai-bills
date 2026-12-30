@@ -1,4 +1,4 @@
 ---
-title: Standards within about 5 months
+title: Rules within 150 days
 ---
 

@@ -1,3 +1,3 @@
 ---
-title: 24 hours, ASI and precursors only
+title: 24 hours
 ---

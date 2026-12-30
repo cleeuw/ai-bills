@@ -1,4 +1,4 @@
 ---
-title: Starts once U.S. and China agree, 10+ years
+title: Starts once countries agree
 ---
 

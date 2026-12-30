@@ -1,3 +1,3 @@
 ---
-title: 10^25 operations, plus any ASI or precursor
+title: 10^25 operations or capability
 ---

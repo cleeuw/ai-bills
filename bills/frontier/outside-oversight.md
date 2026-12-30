@@ -1,3 +1,3 @@
 ---
-title: Resident private inspectors, largest companies only
+title: Resident private team, largest companies only
 ---

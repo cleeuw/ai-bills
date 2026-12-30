@@ -1,4 +1,4 @@
 ---
-title: Size and capability, set by regulation
+title: Set by regulation
 ---
 

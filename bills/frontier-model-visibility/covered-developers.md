@@ -1,4 +1,4 @@
 ---
-title: $500M in revenue or $1B on AI a year
+title: $500M a year in revenue, or $1B on AI
 ---
 

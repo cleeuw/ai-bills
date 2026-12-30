@@ -1,4 +1,4 @@
 ---
-title: Everyone in member countries
+title: Everyone
 ---
 

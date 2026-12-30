@@ -1,4 +1,4 @@
 ---
-title: Testing and outside audit, no approval needed
+title: Testing, no approval needed
 ---
 

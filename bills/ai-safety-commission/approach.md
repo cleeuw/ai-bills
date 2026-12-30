@@ -1,4 +1,4 @@
 ---
-title: Testing and outside audits
+title: Testing and audits
 ---
 

@@ -1,4 +1,4 @@
 ---
-title: Existing department, not yet chosen
+title: Not yet chosen
 ---
 

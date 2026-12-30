@@ -1,3 +1,3 @@
 ---
-title: Frequent reviews
+title: Review every 6 months
 ---

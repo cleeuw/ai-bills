@@ -1,4 +1,4 @@
 ---
-title: Frontier AI research restricted
+title: AI research restricted
 ---
 

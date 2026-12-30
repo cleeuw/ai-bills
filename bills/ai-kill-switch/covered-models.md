@@ -1,4 +1,4 @@
 ---
-title: Over $100M in computing power
+title: $100M in computing power
 ---
 
