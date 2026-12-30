@@ -1,0 +1,4 @@
+---
+title: No specific rules
+---
+
