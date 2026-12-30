@@ -37,5 +37,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: comparison-table
+      # GitHub sometimes needs a moment before the next step can find the upload
+      - run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v5
