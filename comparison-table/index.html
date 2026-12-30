@@ -6,7 +6,7 @@
 <title>Frontier AI bills compared</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#151515,#eee);--mute:light-dark(#5f5d59,#a5a29c);--rule:light-dark(#d5d3cf,#38383a);--fact:light-dark(#dfddd8,#36363a);--both:light-dark(#dbd5e8,#3f3854);--one:light-dark(#dcdac0,#403e26);--blank:light-dark(#f6f5f3,#18181a);--no:light-dark(#b3b0ab,#626266);--weak:light-dark(#b5dcf0,#0e3d57);--limited:light-dark(#6fb4d8,#1f6c93);--good:light-dark(#23719a,#62b4da);--strong:light-dark(#083f5c,#c9ebfa);--on-pale:light-dark(#151515,#fff);--on-deep:light-dark(#fff,#0f0f10);--panel:light-dark(#fff,#1a1a1c);--accent:light-dark(#8e1f2c,#ef7f84)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#151515,#eee);--mute:light-dark(#5f5d59,#a5a29c);--rule:light-dark(#d5d3cf,#38383a);--fact:light-dark(#dfddd8,#36363a);--both:light-dark(#dbd5e8,#3f3854);--one:light-dark(#dcdac0,#403e26);--blank:light-dark(#f6f5f3,#18181a);--no:light-dark(#aba8a3,#6c6c71);--weak:light-dark(#dc8a1c,#e39a35);--limited:light-dark(#f7d493,#75501a);--good:light-dark(#8fd3c8,#145a51);--strong:light-dark(#0c6a60,#62cdbd);--on-pale:light-dark(#151515,#fff);--on-deep:light-dark(#fff,#0f0f10);--panel:light-dark(#fff,#1a1a1c);--accent:light-dark(#8e1f2c,#ef7f84)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -66,10 +66,10 @@ th:hover>.r svg{color:var(--accent)}
 .nb{white-space:nowrap}
 /* A fact, or a cell without a rating */
 .fact{background:var(--fact)}
-/* Ratings: shades of one color, further from the page's background for a better rating, so dark mode runs from dark to light. Not addressed is a grey that differs from .fact */
+/* Ratings: from amber to teal, with the two middle levels closer to the page's background. Not addressed is a grey that differs from .fact. The shades are chosen so that colorblind readers can tell the levels and this grey apart */
 .not-addressed{background:var(--no);color:var(--on-pale)}
-.weak{background:var(--weak);color:var(--on-pale)}.limited{background:var(--limited);color:var(--on-pale)}
-.good{background:var(--good);color:var(--on-deep)}.strong{background:var(--strong);color:var(--on-deep)}
+.weak{background:var(--weak);color:#0f0f10}.limited{background:var(--limited);color:var(--on-pale)}
+.good{background:var(--good);color:var(--on-pale)}.strong{background:var(--strong);color:var(--on-deep)}
 #legend{margin-bottom:20px}
 #legend p{margin-bottom:8px}
 #legend ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
