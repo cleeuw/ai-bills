@@ -1,4 +1,4 @@
 ---
-title: International inspections of chips and factories
+title: International inspections
 ---
 

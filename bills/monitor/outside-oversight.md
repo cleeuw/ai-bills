@@ -1,3 +1,3 @@
 ---
-title: Resident private monitors
+title: Resident private team
 ---

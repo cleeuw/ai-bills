@@ -1,4 +1,4 @@
 ---
-title: Criminal ban, precursors regulated
+title: Ban
 ---
 

@@ -1,3 +1,3 @@
 ---
-title: Monitored, then approval needed
+title: Release needs approval
 ---

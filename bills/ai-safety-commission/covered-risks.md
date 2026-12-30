@@ -1,4 +1,4 @@
 ---
-title: Safety and civil rights, no number
+title: Safety and civil rights
 ---
 

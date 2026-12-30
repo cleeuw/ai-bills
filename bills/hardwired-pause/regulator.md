@@ -1,4 +1,4 @@
 ---
-title: New international treaty body
+title: New international body
 ---
 

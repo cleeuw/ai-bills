@@ -1,3 +1,3 @@
 ---
-title: Risk reports, no approval needed
+title: Reports, no approval needed
 ---

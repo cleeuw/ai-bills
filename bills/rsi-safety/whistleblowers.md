@@ -1,3 +1,3 @@
 ---
-title: Retaliation banned, labor law applies
+title: Retaliation banned, with legal remedy
 ---

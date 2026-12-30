@@ -1,4 +1,4 @@
 ---
-title: Yes, seizure, to court within 7 days
+title: Yes, court needed after 7 days
 ---
 

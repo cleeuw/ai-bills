@@ -1,4 +1,4 @@
 ---
-title: All AI, more duties for riskier systems
+title: All AI, stricter if high-risk
 ---
 

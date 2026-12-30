@@ -1,5 +1,5 @@
 ---
-title: National penalties, sanctions on countries
-short: Military action as a last resort
+title: Left to each country
+short: Sanctions on countries, military action as a last resort
 ---
 

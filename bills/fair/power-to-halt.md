@@ -1,4 +1,4 @@
 ---
-title: License can be revoked, with 1-year delay
+title: Yes, but only after 1 year
 ---
 

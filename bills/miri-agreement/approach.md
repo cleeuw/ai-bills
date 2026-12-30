@@ -1,4 +1,4 @@
 ---
-title: Training caps and chip monitoring
+title: Training cap, enforced through chips
 ---
 

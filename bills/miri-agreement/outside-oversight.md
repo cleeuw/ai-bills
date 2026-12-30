@@ -1,4 +1,4 @@
 ---
-title: Continuous on-site checks of chip use
+title: International inspections
 ---
 

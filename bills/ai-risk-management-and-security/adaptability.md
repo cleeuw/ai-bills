@@ -1,4 +1,4 @@
 ---
-title: Yearly review of standards
+title: Yearly review
 ---
 

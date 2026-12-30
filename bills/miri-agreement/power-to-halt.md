@@ -1,4 +1,4 @@
 ---
-title: Yes, training paused until judged safe
+title: Yes, no time limit
 ---
 

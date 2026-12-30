@@ -1,3 +1,3 @@
 ---
-title: Training paused, then approval needed
+title: Training paused, then release needs approval
 ---

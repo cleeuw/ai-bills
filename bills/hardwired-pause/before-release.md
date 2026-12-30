@@ -1,4 +1,4 @@
 ---
-title: Training banned, existing models need approval
+title: Training banned
 ---
 

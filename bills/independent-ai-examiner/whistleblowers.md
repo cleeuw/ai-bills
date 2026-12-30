@@ -1,4 +1,4 @@
 ---
-title: Broad protection, can sue
+title: Retaliation banned, with legal remedy
 ---
 

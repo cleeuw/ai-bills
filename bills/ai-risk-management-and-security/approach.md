@@ -1,4 +1,4 @@
 ---
-title: Federal standards and safety plans
+title: Federal safety standards
 ---
 

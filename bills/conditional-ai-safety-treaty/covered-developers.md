@@ -1,4 +1,4 @@
 ---
-title: Any above the threshold, including military
+title: Any developer of a covered model
 ---
 

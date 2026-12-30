@@ -1,4 +1,4 @@
 ---
-title: Government review, yearly self-certification
+title: Yearly self-certification
 ---
 

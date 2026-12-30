@@ -1,4 +1,4 @@
 ---
-title: Any general-purpose AI developer
+title: Any developer of a covered model
 ---
 

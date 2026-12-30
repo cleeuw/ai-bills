@@ -1,4 +1,4 @@
 ---
-title: Yes, courts decide after 14 days
+title: Yes, court needed after 14 days
 ---
 

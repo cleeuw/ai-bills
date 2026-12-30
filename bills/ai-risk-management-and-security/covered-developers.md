@@ -1,4 +1,4 @@
 ---
-title: Any frontier developer
+title: Any developer of a covered model
 ---
 

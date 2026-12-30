@@ -1,4 +1,4 @@
 ---
-title: New five-member commission
+title: New commission
 ---
 

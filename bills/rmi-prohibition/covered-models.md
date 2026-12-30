@@ -1,4 +1,4 @@
 ---
-title: Defined by capability, no compute threshold
+title: Capability only
 ---
 

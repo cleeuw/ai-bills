@@ -1,4 +1,4 @@
 ---
-title: Chips registered within 120 days, no end date
+title: Starts once countries agree
 ---
 

@@ -1,4 +1,4 @@
 ---
-title: New independent commission
+title: New commission
 ---
 

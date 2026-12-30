@@ -1,4 +1,4 @@
 ---
-title: Only mentioned as an option
+title: Optional
 ---
 
