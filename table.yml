@@ -29,22 +29,27 @@ proposals:
 
 # Rows, from top to bottom, as "name: question".
 # The name gives the file name of the cells: "Status" reads status.md in each folder, "Some other row" would read some-other-row.md.
+# An empty line between two rows gives some extra space there on the page.
 rows:
   - Status: How far along is it?
   - Support: Who is behind it?
-  - Penalties: What happens to violators?
   - Approach: What is the main way it keeps AI safe?
-  - Timing: When do the rules start, and do they expire?
+
   - Covered models: Which AI systems count?
   - Covered developers: Which companies have duties?
   - Covered risks: Which dangers count, and how severe must they be?
+
   - Before release: Which rules apply from training up to release?
-  - Open weights: How is releasing model weights treated?
   - Automated AI R&D: What applies when AI is used to build AI?
+  - Open weights: How is releasing model weights treated?
   - Incident reporting: What must be reported, and how fast?
-  - Outside oversight: Who checks compliance, and how closely?
+
   - Regulator: Who is in charge, and how independent and well funded are they?
-  - Power to halt: When can the government stop a model, and on what evidence?
-  - Adaptability: How fast can the rules change, and who decides?
+  - Outside oversight: Who checks compliance, and how closely?
   - Whistleblowers: How are employees who speak up protected?
+  - Power to halt: When can the government stop a model, and on what evidence?
+  - Penalties: What happens to violators?
+
+  - Timing: When do the rules start, and do they expire?
+  - Adaptability: How fast can the rules change, and who decides?
   - State laws: What happens to state AI laws?

@@ -38,6 +38,8 @@ tr>:first-child:not(.none){position:sticky;left:0;z-index:1;background:var(--bg)
 td{padding:0}
 tbody td{height:104px;vertical-align:top}
 .empty{background:var(--blank)}
+/* Extra space between groups of rows */
+tbody+tbody::before{content:"";display:block;height:20px}
 .none{height:auto;padding:28px 16px;text-align:left;color:var(--mute);background:var(--blank)}
 .full{position:relative;padding:12px;color:#fff}
 .c{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:14px/1.45 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
@@ -114,7 +116,7 @@ const cell=(b,r)=>{
   return c?`<td class="full l${c.level||0}${c.party?" "+c.party:""}"><button class="c" id="${cellId(b,r)}"><b>${esc(c.title)}</b>${!c.short?"":`<span>${esc(c.short).replace(/[^\s,]+ \([A-Z]-[A-Z]{2}\),?/g,'<span class="nb">$&</span>')}</span>`}</button></td>`:`<td class="empty"></td>`;
 };
 const body=rows.length
-  ?rows.map(r=>`<tr${slim(r)?' class="slim"':""}><th scope="row">${esc(r.name)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
+  ?rows.map(r=>`${r.gap?"</tbody><tbody>":""}<tr${slim(r)?' class="slim"':""}><th scope="row">${esc(r.name)}<small>${esc(r.question)}</small></th>${bills.map(b=>cell(b,r)).join("")}</tr>`).join("")
   :`<tr><td class="none" colspan="${bills.length+1}">No rows yet</td></tr>`;
 $("t").innerHTML=head+`<tbody>${body}</tbody>`;
 
