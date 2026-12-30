@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frontier AI bills compared</title>
+<!-- Applies a remembered choice of light or dark before anything is drawn, so the page doesn't flash. Without one, the page follows the visitor's system -->
+<script>
+const root=document.documentElement,themeStore="ai-bills-theme";
+try{const saved=localStorage.getItem(themeStore);if(["light","dark"].includes(saved))root.dataset.theme=saved}catch{}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#151515,#eee);--mute:light-dark(#5f5d59,#a5a29c);--rule:light-dark(#d5d3cf,#38383a);--fact:light-dark(#dfddd8,#36363a);--both:light-dark(#dbd5e8,#3f3854);--one:light-dark(#dcdac0,#403e26);--blank:light-dark(#f6f5f3,#18181a);--no:light-dark(#aba8a3,#6c6c71);--weak:light-dark(#dc8a1c,#e39a35);--limited:light-dark(#f7d493,#75501a);--good:light-dark(#8fd3c8,#145a51);--strong:light-dark(#0c6a60,#62cdbd);--on-pale:light-dark(#151515,#fff);--on-deep:light-dark(#fff,#0f0f10);--panel:light-dark(#fff,#1a1a1c);--accent:light-dark(#8e1f2c,#ef7f84)}
@@ -19,6 +24,7 @@ h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 8px}
 p{margin:0 0 12px;max-width:68ch}
 .wide{max-width:1900px}
 .mute{color:var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 .scroll{overflow-x:auto}
 
@@ -96,9 +102,10 @@ th:hover>.r svg{color:var(--accent)}
 @media(min-width:1280px){.sets fieldset:last-of-type{grid-column:span 2}.sets fieldset:last-of-type div{columns:2;column-gap:32px}}
 .sets input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
 #showing{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:none;margin-bottom:8px}
-#all,#reset{justify-self:start;padding:10px 16px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--mute);cursor:pointer}
+#all,#reset,#theme{justify-self:start;padding:10px 16px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--mute);cursor:pointer}
 #reset:disabled{opacity:.5;cursor:default}
-#view :focus-visible,#all:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#theme{flex:none}
+#view :focus-visible,#all:focus-visible,#theme:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 /* Detail drawer */
 #dr{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--panel);border-left:3px solid var(--ink);padding:20px 22px 40px;overflow-y:auto;z-index:10}
@@ -121,7 +128,7 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 </head>
 <body>
 <header class="band"><div class="wrap wide">
-<h1 id="title">Frontier AI bills compared</h1>
+<div class="head"><h1 id="title">Frontier AI bills compared</h1><button id="theme" type="button" hidden></button></div>
 <p id="intro"></p>
 <p class="mute"><span id="progress"></span> <span id="status-note"></span></p>
 </div></header>
@@ -136,6 +143,23 @@ blockquote{margin:12px 0;padding:10px 14px;border:1px solid var(--rule);font-siz
 
 <aside id="dr" role="dialog" aria-label="Details" hidden><button id="x" aria-label="Close">×</button><div id="drc"></div></aside>
 
+<script>
+// The button names the mode it switches to
+const themeButton=document.getElementById("theme"),system=matchMedia("(prefers-color-scheme: dark)");
+const systemTheme=()=>system.matches?"dark":"light";
+const otherTheme=()=>(root.dataset.theme||systemTheme())==="dark"?"light":"dark";
+const nameTheme=()=>themeButton.textContent=otherTheme()==="dark"?"Dark mode":"Light mode";
+themeButton.addEventListener("click",()=>{
+  const theme=otherTheme(),same=theme===systemTheme();
+  // Back at the system's own setting there is nothing to remember, and the page follows the system again
+  same?delete root.dataset.theme:root.dataset.theme=theme;
+  try{same?localStorage.removeItem(themeStore):localStorage.setItem(themeStore,theme)}catch{}
+  nameTheme();
+});
+system.addEventListener("change",nameTheme);
+nameTheme();
+themeButton.hidden=false;
+</script>
 <!-- Turns the Markdown text of a cell or row into HTML: github.com/markedjs/marked -->
 <script src="marked.js"></script>
 <!-- The table's content, made by build.ps1 from table.yml, bills/ and rows/ -->

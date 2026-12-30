@@ -4,7 +4,7 @@ A table comparing recently proposed U.S. federal AI bills with each other and wi
 
 **View the table: https://cleeuw.github.io/ai-bills/**
 
-This is a work in progress. Select a filled cell to see details and sources, or the title of a row to see what it covers. Cells with a dashed outline are first drafts without details. At first the table shows only the first four bills. Use "Show everything" or "Show or hide rows and columns" above the table to see the others; your browser remembers the choice.
+This is a work in progress. Select a filled cell to see details and sources, or the title of a row to see what it covers. Cells with a dashed outline are first drafts without details. At first the table shows only the first four bills. Use "Show everything" or "Show or hide rows and columns" above the table to see the others; your browser remembers the choice. The page follows the light or dark setting of your system; the button at the top right switches between the two.
 
 ## Files
 
